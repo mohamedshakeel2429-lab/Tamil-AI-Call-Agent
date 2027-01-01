@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: nexo-call-assistant
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    disk:
+      name: call-reports
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: APP_NAME
+        value: Nexo Engineering Call Assistant
+      - key: DATABASE_PATH
+        value: /var/data/calls.sqlite3
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: GROQ_TIMEOUT_SECONDS
+        value: "45"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: EXOTEL_WEBHOOK_TOKEN
+        sync: false
+      - key: ADMIN_API_TOKEN
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
